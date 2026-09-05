@@ -161,8 +161,8 @@ riverctl map normal Alt+Shift F spawn 'variety --favorite; sleep 1; ~/.config/ri
 riverctl map normal Alt+Shift U spawn '~/.config/river/scripts/set-theme.sh "$(variety --get)"'
 
 # ── Screenshots ──────────────────────────────────────────────────────────────
-riverctl map normal None  Print spawn 'grim -g "$(slurp)" - | wl-copy'
-riverctl map normal $mod  Print spawn 'grim - | wl-copy'
+riverctl map normal None  Print spawn "kiro-screenshot region"
+riverctl map normal $mod  Print spawn "kiro-screenshot screen"
 
 # ── Input ────────────────────────────────────────────────────────────────────
 riverctl keyboard-layout -options "grp:alt_shift_toggle,compose:caps" "us,be"
