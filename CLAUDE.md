@@ -46,6 +46,6 @@ shipped via `nemesis_repo`. Full research + decisions live in the internal
 
 ## Build / delivery
 - Source-of-truth for the config; delivered as the `kiro-river` package via
-  `../KIROTUX-PKG-BUILD/kiro-river/build.sh` (public recipe → `~/EDU/nemesis_repo/`). After editing
+  `~/KIRO-PKG-BUILD-APPS/kiro-river/build.sh` (public recipe → `~/EDU/nemesis_repo/`). After editing
   here: rebuild the package (recipe `build.sh`), then the ISO to test a fresh install.
-- See [../CLAUDE.md](../CLAUDE.md) for the full KIROTUX delivery architecture.
+- See [KIROTUX/CLAUDE.md](../../KIROTUX/CLAUDE.md) for the full KIROTUX delivery architecture.
