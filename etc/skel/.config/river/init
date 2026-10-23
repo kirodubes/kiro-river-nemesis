@@ -154,10 +154,10 @@ riverctl map normal Alt F       spawn "variety --favorite"
 riverctl map normal Alt Up      spawn "variety --pause"
 riverctl map normal Alt Down    spawn "variety --resume"
 riverctl map normal Alt W       spawn "variety --selector"
-riverctl map normal Alt+Shift N spawn 'variety --next; sleep 1; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
-riverctl map normal Alt+Shift P spawn 'variety --previous; sleep 1; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
-riverctl map normal Alt+Shift T spawn 'variety --trash; sleep 1; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
-riverctl map normal Alt+Shift F spawn 'variety --favorite; sleep 1; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
+riverctl map normal Alt+Shift N spawn 'variety --next; sleep 3; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
+riverctl map normal Alt+Shift P spawn 'variety --previous; sleep 3; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
+riverctl map normal Alt+Shift T spawn 'variety --trash; sleep 3; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
+riverctl map normal Alt+Shift F spawn 'variety --favorite; sleep 3; ~/.config/river/scripts/set-theme.sh "$(variety --get)"'
 riverctl map normal Alt+Shift U spawn '~/.config/river/scripts/set-theme.sh "$(variety --get)"'
 
 # ── Screenshots ──────────────────────────────────────────────────────────────
