@@ -18,6 +18,10 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
   `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook` after river upgrades; the recipe's `.install`
   hides on install/upgrade and removes the line on uninstall (pattern of the Hyprland editions).
 
+- The wrapper exports `DESKTOP_SESSION=river`: SDDM sets it to the entry's file name (`kiro-river`), and Kiro's
+  scripts key on the plain name (polybar's `launch.sh` chooses the bar by it, the rofi powermenus log out by it). Found
+  on picard: the real login as a second user started river without its bar; with the export the bar comes up.
+
 ### Files Modified
 - `usr/bin/kiro-river-session`, `usr/bin/kiro-river-hide-upstream-session` (new)
 - `usr/share/wayland-sessions/kiro-river.desktop`, `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook` (new)
