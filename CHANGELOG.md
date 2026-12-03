@@ -22,6 +22,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
   scripts key on the plain name (polybar's `launch.sh` chooses the bar by it, the rofi powermenus log out by it). Found
   on picard: the real login as a second user started river without its bar; with the export the bar comes up.
 
+- 26.12-02 on picard: real login as a second user without the config, river, rivertile and waybar up.
 ### Files Modified
 - `usr/bin/kiro-river-session`, `usr/bin/kiro-river-hide-upstream-session` (new)
 - `usr/share/wayland-sessions/kiro-river.desktop`, `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook` (new)
