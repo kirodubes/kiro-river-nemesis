@@ -1,5 +1,19 @@
 # kiro-river — Claude project instructions
 
+**This is kiro-river-nemesis, the testing twin of `~/KIRO/kiro-river`** (cloned with full history from production `f6d3f27`,
+2026-12-03). Package `kiro-river-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-river-nemesis`, flow `flow-kiro-river-nemesis`,
+nemesis_repo) provides/conflicts `kiro-river`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-river`). **Differs from production:** its own session entry "Kiro River"
+(`usr/share/wayland-sessions/kiro-river.desktop` → `usr/bin/kiro-river-session`) seeds `.config/river .config/waybar/config-river.jsonc`
+with `kiro-seed-config` before `exec river`; the upstream entry is hidden (`kiro-river-hide-upstream-session`
++ pacman hook; the recipe's `.install` hides on install and un-hides on removal). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-river-nemesis`.
+
 ## Overview
 Config package for the **Kiro river edition** — the classic dwm/xmonad-style dynamic tiler of the
 KIROTUX Wayland line (sibling to [kiro-hyprland](../kiro-hyprland/CLAUDE.md)). Public, open-core,

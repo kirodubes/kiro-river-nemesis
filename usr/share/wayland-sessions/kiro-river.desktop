@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro River
+Comment=Kiro River edition (river with Kiro's config, created at login when missing)
+Exec=kiro-river-session
+Type=Application
+DesktopNames=river

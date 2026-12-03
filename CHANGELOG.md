@@ -3,6 +3,26 @@
 All notable changes to **kiro-river** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-river-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `f6d3f27`. First change: a "Kiro River" login entry that gives a user without the config
+  (made before the edition was installed, or a deleted folder) Kiro's river config;
+  without ~/.config/river/init, river-classic starts with no keybindings: the user is stuck.
+
+### Technical Details
+- `usr/bin/kiro-river-session`: `kiro-seed-config .config/river .config/waybar/config-river.jsonc` (kiro-system-files, guarded),
+  then `exec river "$@"`. `usr/share/wayland-sessions/kiro-river.desktop` runs it.
+- Upstream `/usr/share/wayland-sessions/river.desktop` hidden with `NoDisplay=true`: `usr/bin/kiro-river-hide-upstream-session`, re-run by
+  `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook` after river upgrades; the recipe's `.install`
+  hides on install/upgrade and removes the line on uninstall (pattern of the Hyprland editions).
+
+### Files Modified
+- `usr/bin/kiro-river-session`, `usr/bin/kiro-river-hide-upstream-session` (new)
+- `usr/share/wayland-sessions/kiro-river.desktop`, `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook` (new)
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.01
 
 ### The waybar clock follows the system language

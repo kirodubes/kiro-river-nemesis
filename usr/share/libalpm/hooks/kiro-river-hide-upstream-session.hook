@@ -1,0 +1,12 @@
+# Re-hide the upstream river session after an install/upgrade restores /usr/share/wayland-sessions/river.desktop.
+# Keeps "Kiro River" the only selectable river entry. See /usr/bin/kiro-river-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/wayland-sessions/river.desktop
+
+[Action]
+Description = Hiding upstream river session (Kiro River is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-river-hide-upstream-session

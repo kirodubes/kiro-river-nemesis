@@ -1,5 +1,7 @@
 # kiro-river
 
+> **Testing twin** of [kiro-river](https://github.com/kirodubes/kiro-river): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **river desktop edition** of Kiro — the classic dwm/xmonad-style dynamic tiler of the Kiro Wayland line (sibling to [kiro-hyprland](https://github.com/kirodubes/kiro-hyprland)).
 
 ## What it is
