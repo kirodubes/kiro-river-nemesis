@@ -6,6 +6,11 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ## 2026.12.03
 
 ### What Changed
+- **The new ohmychadwm keys** (MASTER_TODO P2 "Wayland keybindings", added in the twin first): 8 (super+K is focus-view previous here) new binds:
+  super+shift+F/B/N/M files, browser, editor, spotify; super+ctrl+A volume control; super+ctrl+shift+A AI agent
+  (`claude` in alacritty); super+ctrl+L lock through hypridle; alt+volume keys 1%; XF86AudioMicMute. Only where free,
+  never overwriting. `keybindings.txt` updated. Tested: real key presses on picard (wtype) as a second user: super+shift+F/B/N, super+ctrl+A, super+ctrl+shift+A,
+  alt+volume 1%, mic mute and super+ctrl+L (hyprlock) all work.
 - New testing twin `kiro-river-nemesis` (opt-in, not on any ISO), cloned with full history from
   production `f6d3f27`. First change: a "Kiro River" login entry that gives a user without the config
   (made before the edition was installed, or a deleted folder) Kiro's river config;

@@ -77,6 +77,16 @@ riverctl map normal Control+Alt K      spawn archlinux-logout
 riverctl map normal Control+Alt L      spawn "archlinux-logout --settings"
 riverctl map normal Control+Alt R      spawn archlinux-betterlockscreen
 
+# Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K stays focus-view previous.
+# Lock goes through hypridle (scripts/autostart.sh), so its lock_cmd (hyprlock) is used.
+riverctl map normal $mod+Control L       spawn "loginctl lock-session"
+riverctl map normal $mod+Control A       spawn pavucontrol
+riverctl map normal $mod+Control+Shift A spawn "alacritty -e claude"
+riverctl map normal $mod+Shift F         spawn thunar
+riverctl map normal $mod+Shift B         spawn firefox
+riverctl map normal $mod+Shift N         spawn subl
+riverctl map normal $mod+Shift M         spawn spotify
+
 # ── Window management (river / dwm vocabulary) ───────────────────────────────
 riverctl map normal $mod Q             close
 riverctl map normal $mod+Shift Q       close
@@ -136,6 +146,9 @@ do
     riverctl map $mode None XF86AudioRaiseVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
     riverctl map $mode None XF86AudioLowerVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     riverctl map $mode None XF86AudioMute         spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    riverctl map $mode Alt  XF86AudioRaiseVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+"
+    riverctl map $mode Alt  XF86AudioLowerVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
+    riverctl map $mode None XF86AudioMicMute      spawn "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     riverctl map $mode None XF86AudioPlay         spawn "playerctl play-pause"
     riverctl map $mode None XF86AudioNext         spawn "playerctl next"
     riverctl map $mode None XF86AudioPrev         spawn "playerctl previous"
