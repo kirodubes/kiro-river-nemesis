@@ -20,8 +20,8 @@
 mod="Super"
 
 # ── Applications & launchers ─────────────────────────────────────────────────
-riverctl map normal $mod Return        spawn alacritty
-riverctl map normal $mod T             spawn alacritty
+riverctl map normal $mod Return        spawn "alacritty -o window.opacity=0.85"
+riverctl map normal $mod T             spawn "alacritty -o window.opacity=0.85"
 riverctl map normal $mod+Shift Return  spawn thunar
 riverctl map normal $mod E             spawn code
 riverctl map normal $mod D             spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
@@ -50,8 +50,8 @@ riverctl map normal Control+Alt U      spawn pavucontrol
 riverctl map normal Control+Alt V      spawn vivaldi-stable
 riverctl map normal Control+Alt W      spawn fastfetch-tweak-tool
 riverctl map normal Control+Alt Z      spawn fastfetch-tweak-tool
-riverctl map normal Control+Alt Return spawn alacritty
-riverctl map normal Control+Alt T      spawn alacritty
+riverctl map normal Control+Alt Return spawn "alacritty -o window.opacity=0.85"
+riverctl map normal Control+Alt T      spawn "alacritty -o window.opacity=0.85"
 riverctl map normal Control+Alt End    spawn "alacritty --class btop -e btop"
 riverctl map normal Control+Shift Escape spawn "alacritty --class btop -e btop"
 

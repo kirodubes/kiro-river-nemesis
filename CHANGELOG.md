@@ -9,6 +9,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. On Belgian AZERTY, Super+1..9 now switch tags (tested on picard: Super+2 did nothing).
 - **App menu: leftwm's** (Erik, same as labwc/mango): Super+D, Super+Space and Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the bar gets an app-menu icon at top left that opens the same menu.
 - **Floating rules work**: they were written `rule-add float -app-id x` (river wants the matchers first), so river refused them with "too many arguments" and nothing floated. blueman-manager, nm-connection-editor and mpv float now; pavucontrol tiles (Erik).
+- **The terminal is transparent** (Erik): Super+Return, Super+T, Ctrl+Alt+Return and Ctrl+Alt+T start `alacritty -o window.opacity=0.85`. river has no window opacity of its own, and on a KiroTux install there is no Kiro alacritty config (`kiro-dot-files` is not on those ISOs), so the terminal was opaque.
 
 ### Technical Details
 - `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.
