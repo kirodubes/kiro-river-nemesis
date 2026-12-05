@@ -12,14 +12,20 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **The terminal is transparent** (Erik): Super+Return, Super+T, Ctrl+Alt+Return and Ctrl+Alt+T start `alacritty -o window.opacity=0.85`. river has no window opacity of its own, and on a KiroTux install there is no Kiro alacritty config (`kiro-dot-files` is not on those ISOs), so the terminal was opaque.
 - **Super+Shift+R reloads the river config** (Erik: the reload key, the same as on the other editions; river had none). It runs `init` again with `KIRO_RIVER_RELOAD=1`: keys, rules and settings are applied again, the autostart and rivertile are not started a second time, and a notification says "Config reloaded".
 - **Terminal keys start plain `alacritty` again** (Erik): `-o window.opacity=0.85` overrode the user's own alacritty config, so an opacity chosen in alacritty-tweak-tool would be ignored. The see-through default now comes from `/etc/alacritty/alacritty.toml` in kiro-system-files, which alacritty reads only when the user has no config.
+- **Super+Ctrl+L opens the lock-screen wallpaper picker (archlinux-betterlockscreen), as on every X11 edition; it
+  no longer locks** (Erik: the same key on all systems, never a lock). Locking: archlinux-logout (Lock) or idle
+  (hypridle). keybindings.txt says "Lock-screen wallpaper (archlinux-betterlockscreen)".
 
 ### Technical Details
 - `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.
 - `init` reads the first layout of its own keyboard-layout line: `be` maps the tags on `ampersand eacute …` (+ `agrave` for all tags), anything else on 1..9. Binding both sets is not safe: on QWERTY Shift+7 gives `&`.
 - Only an `init` with the new tag loop gets the installer layout: an older `init` maps the tags on 1..9 only and would lose them on `be`, so an existing user stays on `us,be` until `skell`.
+- The super+ctrl+L line runs archlinux-betterlockscreen instead of loginctl lock-session; the comment about the
+  hypridle lock path is replaced. Existing users keep their seeded config until skell.
 
 ### Files Modified
 - `usr/bin/kiro-river-session`, `etc/skel/.config/river/init`, `etc/skel/.config/river/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-river.jsonc`
+- , 
 
 ## 2026.12.03
 

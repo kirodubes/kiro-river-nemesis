@@ -132,7 +132,7 @@
   super + X               Logout menu
   super + shift + X       Power menu
   super + ctrl + S        Show keybindings
-  super + ctrl + L        Lock screen (hyprlock)
+  super + ctrl + L        Lock-screen wallpaper (archlinux-betterlockscreen)
   ctrl + alt + K          Logout menu
   ctrl + alt + L          Logout settings
   ctrl + alt + R          Lockscreen wallpaper
