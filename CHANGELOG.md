@@ -3,6 +3,18 @@
 All notable changes to **kiro-river** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.05
+
+### What Changed
+- **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. On Belgian AZERTY, Super+1..9 now switch tags (tested on picard: Super+2 did nothing).
+
+### Technical Details
+- `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.
+- `init` reads the first layout of its own keyboard-layout line: `be` maps the tags on `ampersand eacute …` (+ `agrave` for all tags), anything else on 1..9. Binding both sets is not safe: on QWERTY Shift+7 gives `&`.
+
+### Files Modified
+- `usr/bin/kiro-river-session`, `etc/skel/.config/river/init`
+
 ## 2026.12.03
 
 ### What Changed

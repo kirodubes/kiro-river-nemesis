@@ -120,18 +120,27 @@ riverctl map-pointer normal $mod BTN_RIGHT  resize-view
 riverctl map-pointer normal $mod BTN_MIDDLE toggle-float
 
 # ── Tags (river's workspaces — a window can hold several at once) ─────────────
-for i in $(seq 1 9)
+# river maps keysyms, and on Belgian AZERTY the unshifted digit keys give & é " ' ( § è ! ç à, so $mod 2 never
+# fired there (picard 2026-12-05). The first layout of the keyboard-layout line above picks the key names.
+# Binding both sets is not safe: on QWERTY Shift+7 gives "&" and would hit the AZERTY mapping for tag 1.
+case "$(sed -n 's/^riverctl keyboard-layout .*"\([a-z]*\)[^"]*"$/\1/p' "$0" | head -n1)" in
+    be) tag_keys="ampersand eacute quotedbl apostrophe parenleft section egrave exclam ccedilla"; all_key=agrave ;;
+    *)  tag_keys="1 2 3 4 5 6 7 8 9"; all_key=0 ;;
+esac
+i=0
+for k in $tag_keys
 do
+    i=$((i + 1))
     tags=$((1 << ($i - 1)))
-    riverctl map normal $mod $i               set-focused-tags $tags
-    riverctl map normal $mod+Shift $i         set-view-tags $tags
-    riverctl map normal $mod+Control $i        toggle-focused-tags $tags
-    riverctl map normal $mod+Shift+Control $i toggle-view-tags $tags
+    riverctl map normal $mod $k               set-focused-tags $tags
+    riverctl map normal $mod+Shift $k         set-view-tags $tags
+    riverctl map normal $mod+Control $k        toggle-focused-tags $tags
+    riverctl map normal $mod+Shift+Control $k toggle-view-tags $tags
 done
 
 all_tags=$(((1 << 32) - 1))
-riverctl map normal $mod 0       set-focused-tags $all_tags
-riverctl map normal $mod+Shift 0 set-view-tags $all_tags
+riverctl map normal $mod $all_key       set-focused-tags $all_tags
+riverctl map normal $mod+Shift $all_key set-view-tags $all_tags
 
 # Scratchpad lives on a high, otherwise-unused tag (SUPER+U / SUPER+Shift+U).
 scratch_tag=$((1 << 20))

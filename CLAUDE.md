@@ -10,7 +10,7 @@ until Erik promotes all KiroTux ISOs at once, after considerable testing.
 `production` = `~/KIRO/kiro-river`). **Differs from production:** its own session entry "Kiro River"
 (`usr/share/wayland-sessions/kiro-river.desktop` → `usr/bin/kiro-river-session`) seeds `.config/river .config/waybar/config-river.jsonc`
 with `kiro-seed-config` before `exec river`; the upstream entry is hidden (`kiro-river-hide-upstream-session`
-+ pacman hook; the recipe's `.install` hides on install and un-hides on removal). Study: Kiro-HQ
++ pacman hook; the recipe's `.install` hides on install and un-hides on removal). Also (2026-12-05): the session writes the installer keyboard layout (`/etc/vconsole.conf`) into `init`, and `init` maps the tags on AZERTY keysyms when its first layout is `be`. Study: Kiro-HQ
 `STUDIES/TWM-CONFIG-FOLDER-STUDY.md`. **Break test** every round:
 `~/.bin/kirotux-break-test.sh --host <box-ip> kiro-river-nemesis`.
 
