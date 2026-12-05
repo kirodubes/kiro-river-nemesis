@@ -11,6 +11,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ### Technical Details
 - `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.
 - `init` reads the first layout of its own keyboard-layout line: `be` maps the tags on `ampersand eacute …` (+ `agrave` for all tags), anything else on 1..9. Binding both sets is not safe: on QWERTY Shift+7 gives `&`.
+- Only an `init` with the new tag loop gets the installer layout: an older `init` maps the tags on 1..9 only and would lose them on `be`, so an existing user stays on `us,be` until `skell`.
 
 ### Files Modified
 - `usr/bin/kiro-river-session`, `etc/skel/.config/river/init`
