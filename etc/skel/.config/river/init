@@ -24,8 +24,8 @@ riverctl map normal $mod Return        spawn alacritty
 riverctl map normal $mod T             spawn alacritty
 riverctl map normal $mod+Shift Return  spawn thunar
 riverctl map normal $mod E             spawn code
-riverctl map normal $mod D             spawn "rofi -show drun"
-riverctl map normal $mod Space         spawn "rofi -show drun"
+riverctl map normal $mod D             spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
+riverctl map normal $mod Space         spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
 riverctl map normal $mod+Shift D       spawn "rofi -show run"
 riverctl map normal $mod R             spawn rofi-theme-selector
 riverctl map normal Alt R              spawn rofi-theme-selector
@@ -66,8 +66,8 @@ riverctl map normal $mod F7  spawn virtualbox
 riverctl map normal $mod F8  spawn thunar
 riverctl map normal $mod F9  spawn virt-manager
 riverctl map normal $mod F10 spawn spotify
-riverctl map normal $mod F11 spawn "rofi -show drun"
-riverctl map normal $mod F12 spawn "rofi -show drun"
+riverctl map normal $mod F11 spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
+riverctl map normal $mod F12 spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
 
 # ── System & session ─────────────────────────────────────────────────────────
 riverctl map normal $mod X             spawn archlinux-logout
@@ -202,10 +202,11 @@ riverctl border-color-focused 0x7aa2f7
 riverctl border-color-unfocused 0x414868
 
 # ── Window rules ─────────────────────────────────────────────────────────────
-riverctl rule-add float -app-id "pavucontrol"
-riverctl rule-add float -app-id "blueman-manager"
-riverctl rule-add float -app-id "nm-connection-editor"
-riverctl rule-add float -app-id "mpv"
+# Matchers come before the action ("rule-add float -app-id x" gave "too many arguments": nothing floated).
+# pavucontrol tiles (Erik, 2026-12-05).
+riverctl rule-add -app-id "blueman-manager" float
+riverctl rule-add -app-id "nm-connection-editor" float
+riverctl rule-add -app-id "mpv" float
 riverctl rule-add ssd                       # prefer server-side decorations (thin borders)
 
 # ── Autostart (session services) ─────────────────────────────────────────────
