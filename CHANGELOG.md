@@ -10,6 +10,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **App menu: leftwm's** (Erik, same as labwc/mango): Super+D, Super+Space and Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the bar gets an app-menu icon at top left that opens the same menu.
 - **Floating rules work**: they were written `rule-add float -app-id x` (river wants the matchers first), so river refused them with "too many arguments" and nothing floated. blueman-manager, nm-connection-editor and mpv float now; pavucontrol tiles (Erik).
 - **The terminal is transparent** (Erik): Super+Return, Super+T, Ctrl+Alt+Return and Ctrl+Alt+T start `alacritty -o window.opacity=0.85`. river has no window opacity of its own, and on a KiroTux install there is no Kiro alacritty config (`kiro-dot-files` is not on those ISOs), so the terminal was opaque.
+- **Super+Shift+R reloads the river config** (Erik: the reload key, the same as on the other editions; river had none). It runs `init` again with `KIRO_RIVER_RELOAD=1`: keys, rules and settings are applied again, the autostart and rivertile are not started a second time, and a notification says "Config reloaded".
 
 ### Technical Details
 - `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.

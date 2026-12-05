@@ -10,6 +10,7 @@
   ctrl + alt + Return     Terminal
   ctrl + alt + T          Terminal
   super + shift + Return  File manager
+  super + shift + R       Reload the river config (init)
   super + E               Code editor
   super + D               Launch apps
   super + Space           Launch apps
