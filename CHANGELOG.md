@@ -15,6 +15,8 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **Super+Ctrl+L opens the lock-screen wallpaper picker (archlinux-betterlockscreen), as on every X11 edition; it
   no longer locks** (Erik: the same key on all systems, never a lock). Locking: archlinux-logout (Lock) or idle
   (hypridle). keybindings.txt says "Lock-screen wallpaper (archlinux-betterlockscreen)".
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
 
 ### Technical Details
 - `kiro-river-session` replaces the untouched shipped `riverctl keyboard-layout … "us,be"` line in `~/.config/river/init` with the layout (+ `-variant`) from `/etc/vconsole.conf`; written back with `cat` so `init` keeps its +x bit.
@@ -22,10 +24,12 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - Only an `init` with the new tag loop gets the installer layout: an older `init` maps the tags on 1..9 only and would lose them on `be`, so an existing user stays on `us,be` until `skell`.
 - The super+ctrl+L line runs archlinux-betterlockscreen instead of loginctl lock-session; the comment about the
   hypridle lock path is replaced. Existing users keep their seeded config until skell.
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
 
 ### Files Modified
 - `usr/bin/kiro-river-session`, `etc/skel/.config/river/init`, `etc/skel/.config/river/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-river.jsonc`
 - `etc/skel/.config/river/init`, `etc/skel/.config/river/keybindings.txt`
+- `etc/skel/.config/river/rofi/colors.rasi`
 
 ## 2026.12.03
 
