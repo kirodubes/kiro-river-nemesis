@@ -25,7 +25,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Files Modified
 - `usr/bin/kiro-river-session`, `etc/skel/.config/river/init`, `etc/skel/.config/river/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-river.jsonc`
-- , 
+- `etc/skel/.config/river/init`, `etc/skel/.config/river/keybindings.txt`
 
 ## 2026.12.03
 
