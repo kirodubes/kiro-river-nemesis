@@ -12,7 +12,9 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Technical Details
 - New `etc/xdg/xdg-desktop-portal/river-portals.conf`: `default=gtk`, ScreenCast and Screenshot `wlr`,
-  Inhibit `none`: the same choice as scroll's `scroll-portals.conf`. `/etc/xdg` so a future river package file in
+  Inhibit `none`: the same choice as scroll's `scroll-portals.conf`. GlobalShortcuts and InputCapture `none` too:
+  gtk has neither, so 26.12-11 still started the Hyprland portal for them (riker); with both set only the gtk and
+  wlr portals run and nothing crashes at logout. `/etc/xdg` so a future river package file in
   `/usr/share` does not clash; xdg-desktop-portal reads `/etc/xdg` first. Both portals are already in the
   recipe's depends.
 
