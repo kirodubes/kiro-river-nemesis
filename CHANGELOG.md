@@ -3,6 +3,22 @@
 All notable changes to **kiro-river** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.06
+
+### What Changed
+- **Screenshots and screen sharing go through the wlroots portal.** river ships no portal config, so
+  xdg-desktop-portal picked any backend that lists river, and the Hyprland portal won the screenshot and
+  screen-cast slot. That portal needs Hyprland and crashed under river (riker desktop test 2026-12-06).
+
+### Technical Details
+- New `etc/xdg/xdg-desktop-portal/river-portals.conf`: `default=gtk`, ScreenCast and Screenshot `wlr`,
+  Inhibit `none`: the same choice as scroll's `scroll-portals.conf`. `/etc/xdg` so a future river package file in
+  `/usr/share` does not clash; xdg-desktop-portal reads `/etc/xdg` first. Both portals are already in the
+  recipe's depends.
+
+### Files Modified
+- `etc/xdg/xdg-desktop-portal/river-portals.conf` (new)
+
 ## 2026.12.05
 
 ### What Changed
