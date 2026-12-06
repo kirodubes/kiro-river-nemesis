@@ -9,6 +9,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **Screenshots and screen sharing go through the wlroots portal.** river ships no portal config, so
   xdg-desktop-portal picked any backend that lists river, and the Hyprland portal won the screenshot and
   screen-cast slot. That portal needs Hyprland and crashed under river (riker desktop test 2026-12-06).
+- **Brightness keys only change the screen.** `brightnessctl` now runs with `-c backlight`. Without it, it takes the first device it finds, and on a PC without a screen backlight that is a keyboard LED (picard: the caps-lock light). Found by the new `bright:` check of the desktop test (2026-12-06, picard, en_US).
 
 ### Technical Details
 - New `etc/xdg/xdg-desktop-portal/river-portals.conf`: `default=gtk`, ScreenCast and Screenshot `wlr`,
@@ -17,9 +18,11 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
   wlr portals run and nothing crashes at logout. `/etc/xdg` so a future river package file in
   `/usr/share` does not clash; xdg-desktop-portal reads `/etc/xdg` first. Both portals are already in the
   recipe's depends.
+- The two `riverctl map … XF86MonBrightness*` lines.
 
 ### Files Modified
 - `etc/xdg/xdg-desktop-portal/river-portals.conf` (new)
+- `etc/skel/.config/river/init`
 
 ## 2026.12.05
 
