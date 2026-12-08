@@ -23,9 +23,10 @@ mod="Super"
 riverctl map normal $mod Return        spawn alacritty
 riverctl map normal $mod T             spawn alacritty
 riverctl map normal $mod+Shift Return  spawn thunar
+riverctl map normal $mod+Shift R       spawn "env KIRO_RIVER_RELOAD=1 $HOME/.config/river/init"
 riverctl map normal $mod E             spawn code
-riverctl map normal $mod D             spawn "rofi -show drun"
-riverctl map normal $mod Space         spawn "rofi -show drun"
+riverctl map normal $mod D             spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
+riverctl map normal $mod Space         spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
 riverctl map normal $mod+Shift D       spawn "rofi -show run"
 riverctl map normal $mod R             spawn rofi-theme-selector
 riverctl map normal Alt R              spawn rofi-theme-selector
@@ -66,8 +67,8 @@ riverctl map normal $mod F7  spawn virtualbox
 riverctl map normal $mod F8  spawn thunar
 riverctl map normal $mod F9  spawn virt-manager
 riverctl map normal $mod F10 spawn spotify
-riverctl map normal $mod F11 spawn "rofi -show drun"
-riverctl map normal $mod F12 spawn "rofi -show drun"
+riverctl map normal $mod F11 spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
+riverctl map normal $mod F12 spawn "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/river/rofi/launcher2.rasi"
 
 # ── System & session ─────────────────────────────────────────────────────────
 riverctl map normal $mod X             spawn archlinux-logout
@@ -76,6 +77,16 @@ riverctl map normal $mod+Control S     spawn kiro-keybindings
 riverctl map normal Control+Alt K      spawn archlinux-logout
 riverctl map normal Control+Alt L      spawn "archlinux-logout --settings"
 riverctl map normal Control+Alt R      spawn archlinux-betterlockscreen
+
+# Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K stays focus-view previous.
+# super+ctrl+L opens the lock-screen wallpaper picker, never locks (Erik, 2026-12-05); lock via archlinux-logout or idle.
+riverctl map normal $mod+Control L       spawn archlinux-betterlockscreen
+riverctl map normal $mod+Control A       spawn pavucontrol
+riverctl map normal $mod+Control+Shift A spawn "alacritty -e claude"
+riverctl map normal $mod+Shift F         spawn thunar
+riverctl map normal $mod+Shift B         spawn firefox
+riverctl map normal $mod+Shift N         spawn subl
+riverctl map normal $mod+Shift M         spawn spotify
 
 # ── Window management (river / dwm vocabulary) ───────────────────────────────
 riverctl map normal $mod Q             close
@@ -110,18 +121,27 @@ riverctl map-pointer normal $mod BTN_RIGHT  resize-view
 riverctl map-pointer normal $mod BTN_MIDDLE toggle-float
 
 # ── Tags (river's workspaces — a window can hold several at once) ─────────────
-for i in $(seq 1 9)
+# river maps keysyms, and on Belgian AZERTY the unshifted digit keys give & é " ' ( § è ! ç à, so $mod 2 never
+# fired there (picard 2026-12-05). The first layout of the keyboard-layout line above picks the key names.
+# Binding both sets is not safe: on QWERTY Shift+7 gives "&" and would hit the AZERTY mapping for tag 1.
+case "$(sed -n 's/^riverctl keyboard-layout .*"\([a-z]*\)[^"]*"$/\1/p' "$0" | head -n1)" in
+    be) tag_keys="ampersand eacute quotedbl apostrophe parenleft section egrave exclam ccedilla"; all_key=agrave ;;
+    *)  tag_keys="1 2 3 4 5 6 7 8 9"; all_key=0 ;;
+esac
+i=0
+for k in $tag_keys
 do
+    i=$((i + 1))
     tags=$((1 << ($i - 1)))
-    riverctl map normal $mod $i               set-focused-tags $tags
-    riverctl map normal $mod+Shift $i         set-view-tags $tags
-    riverctl map normal $mod+Control $i        toggle-focused-tags $tags
-    riverctl map normal $mod+Shift+Control $i toggle-view-tags $tags
+    riverctl map normal $mod $k               set-focused-tags $tags
+    riverctl map normal $mod+Shift $k         set-view-tags $tags
+    riverctl map normal $mod+Control $k        toggle-focused-tags $tags
+    riverctl map normal $mod+Shift+Control $k toggle-view-tags $tags
 done
 
 all_tags=$(((1 << 32) - 1))
-riverctl map normal $mod 0       set-focused-tags $all_tags
-riverctl map normal $mod+Shift 0 set-view-tags $all_tags
+riverctl map normal $mod $all_key       set-focused-tags $all_tags
+riverctl map normal $mod+Shift $all_key set-view-tags $all_tags
 
 # Scratchpad lives on a high, otherwise-unused tag (SUPER+U / SUPER+Shift+U).
 scratch_tag=$((1 << 20))
@@ -136,11 +156,14 @@ do
     riverctl map $mode None XF86AudioRaiseVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
     riverctl map $mode None XF86AudioLowerVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     riverctl map $mode None XF86AudioMute         spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    riverctl map $mode Alt  XF86AudioRaiseVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+"
+    riverctl map $mode Alt  XF86AudioLowerVolume  spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
+    riverctl map $mode None XF86AudioMicMute      spawn "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     riverctl map $mode None XF86AudioPlay         spawn "playerctl play-pause"
     riverctl map $mode None XF86AudioNext         spawn "playerctl next"
     riverctl map $mode None XF86AudioPrev         spawn "playerctl previous"
-    riverctl map $mode None XF86MonBrightnessUp   spawn "brightnessctl set 5%+"
-    riverctl map $mode None XF86MonBrightnessDown spawn "brightnessctl set 5%-"
+    riverctl map $mode None XF86MonBrightnessUp   spawn "brightnessctl -c backlight set 5%+"
+    riverctl map $mode None XF86MonBrightnessDown spawn "brightnessctl -c backlight set 5%-"
 done
 
 # ── Wallpaper (Variety) — ohmychadwm's binding scheme, ported. Shift combos also
@@ -180,15 +203,20 @@ riverctl border-color-focused 0x7aa2f7
 riverctl border-color-unfocused 0x414868
 
 # ── Window rules ─────────────────────────────────────────────────────────────
-riverctl rule-add float -app-id "pavucontrol"
-riverctl rule-add float -app-id "blueman-manager"
-riverctl rule-add float -app-id "nm-connection-editor"
-riverctl rule-add float -app-id "mpv"
+# Matchers come before the action ("rule-add float -app-id x" gave "too many arguments": nothing floated).
+# pavucontrol tiles (Erik, 2026-12-05).
+riverctl rule-add -app-id "blueman-manager" float
+riverctl rule-add -app-id "nm-connection-editor" float
+riverctl rule-add -app-id "mpv" float
 riverctl rule-add ssd                       # prefer server-side decorations (thin borders)
 
 # ── Autostart (session services) ─────────────────────────────────────────────
-sh "$HOME/.config/river/scripts/autostart.sh"
+# Super+Shift+R runs this file again with KIRO_RIVER_RELOAD=1: keys, rules and settings are applied again, the
+# autostart and rivertile are not started a second time (they are still running).
+[ -z "${KIRO_RIVER_RELOAD:-}" ] && sh "$HOME/.config/river/scripts/autostart.sh"
 
 # ── Layout generator — rivertile (built into river-classic), start it ────────
 riverctl default-layout rivertile
-rivertile -view-padding 6 -outer-padding 6 -main-ratio 0.5 &
+[ -z "${KIRO_RIVER_RELOAD:-}" ] && rivertile -view-padding 6 -outer-padding 6 -main-ratio 0.5 &
+[ -n "${KIRO_RIVER_RELOAD:-}" ] && notify-send -a river "river" "Config reloaded"
+exit 0

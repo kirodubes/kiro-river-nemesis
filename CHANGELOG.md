@@ -3,6 +3,31 @@
 All notable changes to **kiro-river** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro River" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- Keys from ohmychadwm; app menu with leftwm's rofi launcher; Super+Shift+R reloads the config.
+- Keyboard follows the layout picked in the installer; workspace keys keep working on Belgian AZERTY.
+- Screenshots and screen sharing through the wlroots portal; Super+Ctrl+L opens the lock-screen wallpaper picker.
+
+### Technical Details
+- Promoted from the testing twin kiro-river-nemesis (d5e4fbe): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `usr/` copy step and a new `kiro-river.install` (hide step).
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/river/init`
+- `etc/skel/.config/river/keybindings.txt`
+- `etc/skel/.config/river/rofi/colors.rasi`
+- `etc/skel/.config/river/rofi/launcher2.rasi`
+- `etc/skel/.config/waybar/config-river.jsonc`
+- `etc/xdg/xdg-desktop-portal/river-portals.conf`
+- `usr/bin/kiro-river-hide-upstream-session`
+- `usr/bin/kiro-river-session`
+- `usr/share/libalpm/hooks/kiro-river-hide-upstream-session.hook`
+- `usr/share/wayland-sessions/kiro-river.desktop`
+
 ## 2026.11.01
 
 ### The waybar clock follows the system language
