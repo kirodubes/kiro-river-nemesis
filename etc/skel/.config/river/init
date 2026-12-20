@@ -74,6 +74,7 @@ riverctl map normal $mod F12 spawn "rofi -no-config -no-lazy-grab -show drun -mo
 riverctl map normal $mod X             spawn archlinux-logout
 riverctl map normal $mod+Shift X       spawn kiro-powermenu
 riverctl map normal $mod+Control S     spawn kiro-keybindings
+riverctl map normal $mod+Control+Shift G spawn gaming-tweak-tool
 riverctl map normal Control+Alt K      spawn archlinux-logout
 riverctl map normal Control+Alt L      spawn "archlinux-logout --settings"
 riverctl map normal Control+Alt R      spawn archlinux-betterlockscreen
